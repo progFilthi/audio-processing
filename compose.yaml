@@ -1,0 +1,24 @@
+services:
+  postgres:
+    image: postgres:latest
+    environment:
+      POSTGRES_DB: audio-processingDb
+      POSTGRES_PASSWORD: emmapass
+      POSTGRES_USER: emma
+    ports:
+      - "5432:5432"
+    volumes:
+      - audio_pg_data:/var/lib/postgresql
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    environment:
+      RABBITMQ_DEFAULT_USER: emma
+      RABBITMQ_DEFAULT_PASS: emmapass
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+volumes:
+  audio_pg_data:
+
