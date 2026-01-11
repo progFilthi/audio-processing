@@ -10,6 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.io.IOException;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/beats")
@@ -25,6 +26,12 @@ public class BeatUploadController {
         BeatResponseDto uploadedBeat = beatUploadService.uploadBeat(dto);
         return ResponseEntity.status(HttpStatus.CREATED).body(uploadedBeat);
     }
+
+    @GetMapping
+    public ResponseEntity<List<BeatResponseDto>> getAllBeats() {
+        List<BeatResponseDto> beats = beatUploadService.getAllBeats();
+        return ResponseEntity.ok(beats); // 200 OK with JSON array
+    };
 
 
 }

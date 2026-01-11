@@ -11,7 +11,7 @@ public interface BeatMapper {
 
     @Mapping(target = "originalFileName", source = "file.originalFilename")
     @Mapping(target = "beatStatus", constant = "PENDING")
-    @Mapping(target = "originalPath", ignore = true)
+    @Mapping(target = "filePath", ignore = true)
     Beat toBeatUploadEntity(BeatUploadDto dto);
 
     // Add this for the response
