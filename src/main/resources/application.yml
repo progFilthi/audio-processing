@@ -6,20 +6,18 @@ spring:
     driver-class-name: org.postgresql.Driver
 
   jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
       hibernate:
-        ddl-auto: update
-      show-sql: true
-      properties:
-        hibernate:
-          dialect: org.hibernate.dialect.PostgreSQLDialect
-          format_sql: true
-
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
 
   servlet:
     multipart:
       max-file-size: 500MB
       max-request-size: 500MB
-
 
   rabbitmq:
     host: localhost
@@ -28,26 +26,37 @@ spring:
     password: emmapass
     listener:
       simple:
-        acknowledge-mode: manual
-        prefetch: 1
+        acknowledge-mode: manual  # ACID: Manual acknowledgment
+        prefetch: 1               # Process one message at a time
         retry:
           enabled: true
           initial-interval: 3000
+          multiplier: 2.0
           max-retries: 3
 
+# RabbitMQ Queue Configuration
+rabbitmq:
+  queue:
+    beat-processing: beat-processing-queue
+  exchange:
+    beat: beat-exchange
+  routing:
+    key:
+      beat-processing: beat.processing
 
+# Application Configuration
 app:
   upload:
-      dir: "/Users/prodbyfilthi/Downloads/audio-uploads"
+    dir: /Users/prodbyfilthi/Downloads/audio-uploads
+  processed:
+    dir: /Users/prodbyfilthi/Downloads/audio-uploads/processed
 
-# Custom config
-#  beat-platform:
-#      storage:
-#          base-path: ./storage
-#          original-folder: originals
-#          processed-folder: processed
-#      ffmpeg:
-#        binary-path: ffmpeg # or /usr/local/bin/ffmpeg
-#        voice-tag-path: classpath:voice-tag.mp3
-#        voice-tag-interval: 30 # seconds
-#
+# FFmpeg Configuration
+ffmpeg:
+  path: ffmpeg  # Use system PATH, or specify full path like /usr/local/bin/ffmpeg
+
+# Logging
+logging:
+  level:
+    com.progfilthi.audioprocessing: INFO
+    org.springframework.amqp: DEBUG

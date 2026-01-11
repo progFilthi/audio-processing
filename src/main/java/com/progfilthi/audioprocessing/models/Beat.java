@@ -7,7 +7,6 @@ import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
 import org.hibernate.proxy.HibernateProxy;
 
-import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
@@ -16,50 +15,52 @@ import java.util.Objects;
 @Getter
 @Setter
 @ToString
-@AllArgsConstructor
 @NoArgsConstructor
-
+@AllArgsConstructor
 public class Beat {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-
     @Column(nullable = false)
     private String title;
+
+    @Column(nullable = false)
+    private String originalFileName;
+
+    @Column(nullable = false)
+    private String filePath;
+
+    private Long fileSize;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private BeatStatus beatStatus = BeatStatus.PENDING;
 
-    @Column(nullable = false)
-    private String originalFileName;
-
-    @Column(nullable = false, length = 500)
-    private String originalPath;
-
-
-    @Column(length = 500)
-    private String untaggedPath;
-
-    @Column(length = 500)
-    private String taggedPath;
-
-    //beat metadata
-    private String description;
-    private BigDecimal durationInSeconds;
+    // NEW: Processing metadata fields
     private Integer bpm;
+    private Double durationSeconds;
+    private String bitrate;
     private String format;
 
+    // NEW: Processed file paths
+    private String taggedFilePath;
+    private String hqFilePath;
 
+    // NEW: Error tracking
+    private String errorMessage;
 
     @CreationTimestamp
-    @Column(nullable = false, updatable = false)
+    @Column(updatable = false)
     private LocalDateTime createdAt;
 
     @UpdateTimestamp
-    @Column(nullable = false)
     private LocalDateTime updatedAt;
+
+    // NEW: Processing timestamps
+    private LocalDateTime processingStartedAt;
+    private LocalDateTime processingCompletedAt;
 
     @Override
     public final boolean equals(Object o) {

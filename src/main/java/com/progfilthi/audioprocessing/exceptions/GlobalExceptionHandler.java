@@ -26,6 +26,20 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(apiError, HttpStatus.BAD_REQUEST);
     }
 
+    //404 - errors
+    @ExceptionHandler(ResourceNotFound.class)
+    public ResponseEntity<ApiErrorDto> handleResourceNotFound(ResourceNotFound ex,
+                                                        HttpServletRequest req){
+        ApiErrorDto apiError = new ApiErrorDto(
+                ex.getMessage(),
+                HttpStatus.NOT_FOUND.value(),
+                req.getRequestURI(),
+                LocalDateTime.now()
+        );
+
+        return new ResponseEntity<>(apiError, HttpStatus.NOT_FOUND);
+    }
+
     //409 - errors
     @ExceptionHandler(ResourceConflict.class)
     public ResponseEntity<ApiErrorDto> handleConflict(ResourceConflict ex,
